@@ -1,0 +1,55 @@
+{% comment %} WishKeeper - Add to Wishlist Button Block {% endcomment %}
+
+{% assign customer_id = customer.id | default: '' %}
+
+<div class="wishkeeper-wrapper">
+  <button
+    class="wk-btn {% if customer_id != '' %}wk-logged-in{% endif %}"
+    data-product-id="{{ product.id }}"
+    data-product-title="{{ product.title | escape }}"
+   data-product-image="{{ product.featured_image | image_url: width: 400 }}"
+    data-product-price="{{ product.price | money_without_currency }}"
+    data-product-handle="{{ product.handle }}"
+    data-customer-id="{{ customer_id }}"
+    title="Add to Wishlist"
+  >
+    <span class="wk-icon">♡</span>
+    <span class="wk-label">Add to Wishlist</span>
+  </button>
+</div>
+
+{{ 'wishkeeper.css' | asset_url | stylesheet_tag }}
+
+<script>
+  window.__wishkeeperConfig = {
+    apiBase: "https://charleston-telling-investigator-episode.trycloudflare.com/apps/wishkeeper"
+  };
+</script>
+<script src="{{ 'wishkeeper.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "WishKeeper Button",
+  "target": "section",
+  "settings": [
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Button Color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "active_color",
+      "label": "Active (Wishlisted) Color",
+      "default": "#ff4d4d"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Add to Wishlist"
+    }
+  ]
+}
+{% endschema %}

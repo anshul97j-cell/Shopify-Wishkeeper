@@ -1,0 +1,61 @@
+/* WishKeeper - Wishlist Button Styles */
+
+.wk-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff;
+    color: #333333;
+    border: 2px solid #333333;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 12px;
+    width: 100%;
+    justify-content: center;
+}
+
+.wk-btn:hover {
+    background: #333333;
+    color: #ffffff;
+}
+
+.wk-icon {
+    font-size: 18px;
+    line-height: 1;
+    transition: all 0.3s ease;
+}
+
+/* Active / Wishlisted State */
+.wk-btn.wk-active {
+    background: #ff4d4d;
+    border-color: #ff4d4d;
+    color: #ffffff;
+}
+
+.wk-btn.wk-active:hover {
+    background: #cc0000;
+    border-color: #cc0000;
+}
+
+.wk-btn.wk-active .wk-icon {
+    animation: wk-pop 0.3s ease;
+}
+
+/* Pop animation on wishlist add */
+@keyframes wk-pop {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.4);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
